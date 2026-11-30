@@ -1,0 +1,440 @@
+.sos-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--night);
+  color: var(--night-ink);
+  display: flex;
+  flex-direction: column;
+  padding: max(12px, env(safe-area-inset-top)) 0 max(16px, env(safe-area-inset-bottom));
+  animation: sosIn 0.45s var(--ease);
+}
+@keyframes sosIn {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+.sos-overlay > * {
+  width: 100%;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.sos-head {
+  display: grid;
+  grid-template-columns: 64px 1fr 64px;
+  align-items: center;
+  padding: 0 12px;
+}
+.sos-x {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--night-ink-2);
+}
+.sos-early {
+  height: 44px;
+  font-size: 14px;
+  color: var(--night-ink-2);
+}
+.sos-timer {
+  text-align: center;
+  font-size: 44px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.sos-progress {
+  height: 2px;
+  background: var(--night-line);
+  margin-top: 8px;
+}
+.sos-progress i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.25s linear;
+}
+.sos-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 16px 0 0;
+}
+.sos-tabs button {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--night-ink-2);
+  transition: all 0.25s var(--ease);
+}
+.sos-tabs button[aria-current='true'] {
+  color: var(--night-ink);
+  background: var(--night-line);
+}
+.sos-pager {
+  flex: 1;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.sos-pager::-webkit-scrollbar {
+  display: none;
+}
+.sos-pager > section {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+}
+.sos-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 0;
+}
+.sos-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--night-line);
+  transition: all 0.3s var(--ease);
+}
+.sos-dots i.on {
+  background: var(--night-ink);
+  width: 18px;
+  border-radius: 3px;
+}
+
+/* Breathing */
+.breath {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  cursor: pointer;
+}
+.breath-stage {
+  position: relative;
+  width: min(78vw, 320px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.breath-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--night-line);
+}
+.breath-circle {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, rgba(16, 185, 129, 0.55), rgba(16, 185, 129, 0.18) 70%);
+  box-shadow: 0 0 60px rgba(16, 185, 129, 0.25);
+  transform: scale(0.42);
+  will-change: transform;
+}
+.breath-label {
+  position: relative;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.breath-label span {
+  font-size: 20px;
+  font-weight: 500;
+}
+.breath-label b {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--night-ink-2);
+}
+.breath-hint {
+  color: var(--night-ink-2);
+  font-size: 14px;
+  margin-top: 32px;
+  text-align: center;
+}
+
+/* Zippo */
+.zippo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.zippo-stage {
+  touch-action: none;
+  width: min(80vw, 320px);
+}
+.zippo-svg {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+.zippo-svg * {
+  transform-box: view-box;
+}
+.z-body,
+.z-lid rect {
+  fill: #1c1d1f;
+  stroke: #9a9ca0;
+  stroke-width: 1.5;
+}
+.z-seam {
+  stroke: #4a4c4f;
+  stroke-width: 1;
+}
+.z-lid {
+  transform-origin: 182px 164px;
+  transition: transform 0.38s var(--spring);
+}
+.z-lid.open {
+  transform: rotate(115deg);
+}
+.z-insert rect {
+  fill: none;
+  stroke: #9a9ca0;
+  stroke-width: 1.5;
+}
+.z-insert .z-wick {
+  fill: #5c5040;
+  stroke: none;
+}
+.z-hole {
+  fill: none;
+  stroke: #5a5c60;
+  stroke-width: 1;
+}
+.z-wheel circle {
+  fill: #2a2b2d;
+  stroke: #b8babd;
+  stroke-width: 1.5;
+}
+.z-wheel line {
+  stroke: #b8babd;
+  stroke-width: 1.5;
+}
+.z-wheel {
+  transform-origin: 162px 118px;
+  transform: rotate(var(--spin));
+  transition: transform 0.25s var(--ease);
+  cursor: ns-resize;
+}
+.z-insert,
+.z-wheel {
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.25s var(--ease);
+}
+.z-insert.open,
+.z-wheel.open {
+  opacity: 1;
+}
+.z-flame {
+  transform-origin: 120px 112px;
+  transition: transform 0.6s var(--ease);
+}
+.z-flame path {
+  transform-origin: 120px 112px;
+  transform-box: view-box;
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.12s;
+}
+.z-flame.lit path {
+  opacity: 1;
+}
+.z-flame-outer {
+  fill: #f97316;
+  filter: drop-shadow(0 0 18px rgba(249, 115, 22, 0.7));
+}
+.z-flame.lit .z-flame-outer {
+  animation: flicker 0.18s ease-in-out infinite alternate;
+}
+.z-flame-inner {
+  fill: #fde68a;
+}
+.z-flame.lit .z-flame-inner {
+  animation: flicker 0.23s ease-in-out infinite alternate-reverse;
+}
+@keyframes flicker {
+  from {
+    scale: 1 1;
+  }
+  to {
+    scale: 0.94 1.05;
+  }
+}
+.z-sparks circle {
+  fill: #fde68a;
+  opacity: 0;
+}
+.z-sparks.go circle {
+  animation: spark 0.45s ease-out forwards;
+}
+@keyframes spark {
+  0% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+    translate: calc((var(--i) - 2.5) * 14px) calc(-30px - var(--i) * 6px);
+  }
+}
+.zippo-hint {
+  color: var(--night-ink-2);
+  font-size: 14px;
+  margin: 16px 0 0;
+}
+.zippo-mic {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--night-ink);
+  border: 1px solid var(--night-line);
+  border-radius: 999px;
+  padding: 10px 16px;
+}
+
+/* Reality check */
+.reality {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.reality-card {
+  width: 100%;
+  min-height: 300px;
+  border-radius: 24px;
+  background: #1a1b1c;
+  border: 1px solid var(--night-line);
+  padding: 28px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: cardIn 0.45s var(--spring);
+}
+.reality-card .eyebrow {
+  color: var(--accent);
+}
+.reality-card p {
+  font-size: 24px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin: 24px 0 0;
+  text-wrap: pretty;
+}
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) rotate(-1.5deg);
+  }
+}
+.reality-hint {
+  color: var(--night-ink-2);
+  font-size: 13px;
+  margin-top: 16px;
+}
+
+/* Done */
+.sos-done {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px;
+}
+.sos-check circle {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 252;
+  stroke-dashoffset: 252;
+  animation: draw 0.8s var(--ease) forwards;
+}
+.sos-check path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: draw 0.5s 0.6s var(--ease) forwards;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.sos-done h2 {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 28px 0 8px;
+}
+.sos-done p {
+  color: var(--night-ink-2);
+  margin: 0 0 28px;
+}
+.sos-sources {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  max-width: 320px;
+}
+.sos-sources button {
+  height: 56px;
+  border-radius: 16px;
+  border: 1px solid var(--night-line);
+  font-size: 16px;
+}
+.sos-sources button:active {
+  background: var(--night-line);
+}
+.sos-skip {
+  margin-top: 20px;
+  color: var(--night-ink-2);
+  font-size: 14px;
+  height: 44px;
+}
+
+.sos-pager > section.sos-chat {
+  align-items: stretch;
+  padding-top: 12px;
+  padding-bottom: 4px;
+  min-height: 0;
+}
+.sos-tabs {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sos-tabs button {
+  flex: none;
+}
+.sos-pager > section {
+  min-width: 0;
+  overflow: hidden;
+}
+.sos-overlay {
+  background: radial-gradient(120% 70% at 50% 0%, var(--night-2), var(--night) 70%);
+}
+.sos-timer {
+  font-weight: 200;
+}

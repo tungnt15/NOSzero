@@ -1,0 +1,146 @@
+.onb {
+  gap: 24px;
+}
+.onb-progress {
+  display: flex;
+  gap: 6px;
+  padding-top: 8px;
+}
+.onb-progress i {
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line);
+  transition: background 0.3s var(--ease);
+}
+.onb-progress i.on {
+  background: var(--ink);
+}
+.onb-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 24px;
+  animation: slideIn 0.4s var(--ease);
+}
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+.onb h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+.onb-big {
+  font-size: 96px;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin: 24px 0 8px;
+}
+.onb-scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-3);
+  font-size: 13px;
+  margin-top: -8px;
+}
+.onb-money {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 4px;
+}
+.onb-money:focus-within {
+  border-color: var(--ink);
+}
+.onb-money input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  font-size: 44px;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.onb-money span {
+  font-size: 24px;
+  color: var(--ink-2);
+}
+.onb-text,
+.onb-date,
+.onb-area {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 17px;
+  outline: none;
+}
+.onb-text:focus,
+.onb-date:focus,
+.onb-area:focus {
+  border-color: var(--ink);
+}
+.onb-area {
+  resize: none;
+  line-height: 1.5;
+}
+.onb-hint {
+  color: var(--ink-2);
+  font-size: 15px;
+  margin: 0;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.onb-foot {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.onb {
+  background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 28%, var(--bg) 55%);
+  max-width: none;
+}
+.onb > * {
+  width: 100%;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.onb h1 {
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+}
+.onb-big {
+  font-weight: 200;
+}
+.onb-progress i.on {
+  background: var(--accent);
+}
+.onb-text,
+.onb-date,
+.onb-area {
+  border-radius: 20px;
+  border-color: transparent;
+  box-shadow: var(--shadow);
+}
+.onb-mascot {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 -8px;
+}

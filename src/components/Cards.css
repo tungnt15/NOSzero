@@ -1,0 +1,226 @@
+/* Week strip */
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin: 8px 0 20px;
+}
+.wd {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.wd-num {
+  width: clamp(38px, 11vw, 48px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--chip);
+  font-size: 15px;
+  font-weight: 500;
+  position: relative;
+  transition: all 0.3s var(--ease);
+}
+.wd-label {
+  white-space: nowrap;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.wd.future .wd-num {
+  color: var(--ink-3);
+}
+.wd.clean .wd-num {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.wd.today .wd-num {
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-weight: 600;
+}
+.wd.today .wd-label {
+  color: var(--ink);
+}
+.wd.sos .wd-num {
+  box-shadow: 0 0 0 2px var(--lime), var(--shadow);
+}
+.wd.slip .wd-num::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+/* Card */
+.card {
+  position: relative;
+  background: var(--surface);
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+}
+.card-main {
+  min-width: 0;
+}
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.card-title svg {
+  flex: none;
+}
+.tone-teal {
+  color: var(--teal);
+}
+.tone-indigo {
+  color: var(--indigo);
+}
+.tone-accent {
+  color: var(--accent);
+}
+.tone-sos {
+  color: var(--sos);
+}
+.card-text {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.55;
+  text-wrap: pretty;
+  animation: textIn 0.5s var(--ease);
+}
+@keyframes textIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.card-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.card-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+/* Ring button */
+.ring-btn {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  margin: -6px -6px 0 0;
+  align-self: start;
+}
+.ring-btn svg {
+  position: absolute;
+  inset: 0;
+}
+.ring-track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 3;
+  stroke-dasharray: 2 5;
+}
+.ring-fill {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.8s var(--ease);
+}
+.ring-core {
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  transition: transform 0.2s var(--spring);
+}
+.ring-btn:active .ring-core {
+  transform: scale(0.92);
+}
+
+/* 30-day grid */
+.grid30 {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 10px 0;
+  justify-items: center;
+  margin-top: 16px;
+}
+.grid30 .g {
+  --size: clamp(14px, 4.4vw, 20px);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  position: relative;
+  background: var(--chip);
+}
+.grid30 .g.lit {
+  background: var(--indigo);
+}
+.grid30 .g.today {
+  background: conic-gradient(var(--indigo) calc(var(--fill, 0) * 360deg), var(--chip) 0);
+}
+.grid30 .g.glow::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2px solid var(--lime);
+  box-shadow: 0 0 10px 1px var(--lime);
+  animation: halo 3.2s ease-in-out infinite;
+}
+@keyframes halo {
+  50% {
+    opacity: 0.4;
+    transform: scale(1.08);
+  }
+}
+.grid30 .g.slip::before {
+  content: '';
+  position: absolute;
+  inset: 32%;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.ach-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.fidget-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-top: 16px;
+}

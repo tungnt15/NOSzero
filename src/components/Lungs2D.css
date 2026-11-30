@@ -1,0 +1,145 @@
+.lungs2d {
+  display: block;
+  overflow: visible;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.lungs2d * {
+  transform-box: view-box;
+}
+.l-shadow {
+  fill: #1e3a4a;
+  opacity: 0.1;
+  animation: l-shadow 4s ease-in-out infinite;
+  transform-origin: 130px 208px;
+}
+@keyframes l-shadow {
+  50% {
+    transform: scaleX(0.92);
+  }
+}
+.l-bob {
+  animation: l-bob 4s ease-in-out infinite;
+}
+@keyframes l-bob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+/* ~5 s breath, anchored at the feet */
+.l-breathe {
+  transform-origin: 130px 200px;
+  animation: l-breathe 5s ease-in-out infinite;
+}
+@keyframes l-breathe {
+  50% {
+    transform: scale(1.035, 1.02);
+  }
+}
+.l-squish {
+  transform-origin: 130px 200px;
+  animation: l-squish 0.45s var(--spring);
+}
+@keyframes l-squish {
+  30% {
+    transform: scale(1.12, 0.86);
+  }
+  60% {
+    transform: scale(0.94, 1.08);
+  }
+}
+.l-eyes {
+  transform-origin: 130px 128px;
+  animation: l-blink 4.6s infinite;
+}
+@keyframes l-blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+.l-arm {
+  transition: transform 0.5s var(--spring);
+}
+.l-arm.left {
+  transform: translate(58px, 136px) rotate(28deg);
+}
+.l-arm.right {
+  transform: translate(202px, 136px) rotate(-28deg);
+}
+.mood-cheer .l-arm.left {
+  animation: l-wave-l 0.5s ease-in-out infinite alternate;
+}
+.mood-cheer .l-arm.right {
+  animation: l-wave-r 0.5s ease-in-out infinite alternate;
+}
+@keyframes l-wave-l {
+  from {
+    transform: translate(60px, 132px) rotate(140deg);
+  }
+  to {
+    transform: translate(60px, 132px) rotate(165deg);
+  }
+}
+@keyframes l-wave-r {
+  from {
+    transform: translate(200px, 132px) rotate(-140deg);
+  }
+  to {
+    transform: translate(200px, 132px) rotate(-165deg);
+  }
+}
+.mood-cheer .l-bob {
+  animation: l-hop 0.6s ease-in-out infinite;
+}
+@keyframes l-hop {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.l-smoke {
+  transition: opacity 1s;
+}
+.l-smoke circle {
+  fill: #9a94a3;
+  opacity: 0.35;
+  animation: l-puff 4.5s ease-in infinite;
+}
+@keyframes l-puff {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-40px) scale(1.3);
+    opacity: 0;
+  }
+}
+.l-sparkle path {
+  fill: #ffd166;
+  animation: l-twinkle 2.4s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes l-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    scale: 0.6;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.1;
+  }
+}
+.l-sparkle path,
+.l-smoke circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
