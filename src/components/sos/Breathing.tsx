@@ -99,16 +99,16 @@ export function Breathing({ active }: { active: boolean }) {
 
   return (
     <div className="breath" onPointerDown={press} onPointerUp={release} onPointerCancel={release}>
+      <div className="breath-label" aria-live="polite">
+        <span className={`phase-${phase}`}>{LABEL[phase]}</span>
+        <b className="num">{phase !== 'idle' ? `${count} giây` : '4 · 4 · 6'}</b>
+      </div>
       <div className="breath-stage">
         <div className="breath-ring" />
         <div className="breath-circle" ref={circle} />
-        <div className="breath-label">
-          <span>{LABEL[phase]}</span>
-          {phase !== 'idle' && <b className="num">{count}</b>}
-        </div>
       </div>
       <p className="breath-hint">
-        {phase === 'idle' ? 'Giữ ngón tay trên màn hình. Thả ra để nghỉ.' : `4 · 4 · 6${cycles ? ` — ${cycles} nhịp` : ''}`}
+        {phase === 'idle' ? 'Giữ ngón tay trên màn hình. Thả ra để nghỉ.' : cycles ? `Đã xong ${cycles} nhịp thở` : 'Hít 4 giây · Giữ 4 giây · Thở ra 6 giây'}
       </p>
     </div>
   )

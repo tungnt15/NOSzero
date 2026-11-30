@@ -155,7 +155,7 @@ export function Zippo({ active }: { active: boolean }) {
   return (
     <div className="zippo">
       <div className="zippo-stage" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
-        <svg viewBox="0 0 320 360" className="zippo-svg" aria-label="Bật lửa ảo">
+        <svg viewBox="-24 18 326 320" className="zippo-svg" aria-label="Bật lửa ảo">
           {/* flame */}
           <g className={'z-flame' + (lit ? ' lit' : '')} style={{ transform: `rotate(${tilt}deg)` }}>
             <path

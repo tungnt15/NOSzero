@@ -101,6 +101,7 @@
   display: flex;
   justify-content: space-around;
   background: color-mix(in srgb, var(--surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-radius: 999px;
   padding: 6px;

@@ -65,9 +65,8 @@
   border-radius: 28px;
   padding: 22px;
   box-shadow: var(--shadow);
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 4px 12px;
+  display: flex;
+  flex-direction: column;
 }
 .card-main {
   min-width: 0;
@@ -113,13 +112,20 @@
     transform: translateY(4px);
   }
 }
+.card.has-ring .card-title {
+  padding-right: 64px;
+  min-height: 52px;
+}
 .card-foot {
-  grid-column: 1 / -1;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   margin-top: 14px;
+}
+.card-foot .pill-out {
+  margin-left: auto;
 }
 .card-tags {
   display: flex;
@@ -130,15 +136,17 @@
 
 /* Ring button */
 .ring-btn {
-  position: relative;
-  width: 72px;
-  height: 72px;
-  margin: -6px -6px 0 0;
-  align-self: start;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 64px;
+  height: 64px;
 }
-.ring-btn svg {
+.ring-btn > svg {
   position: absolute;
   inset: 0;
+  width: 64px;
+  height: 64px;
 }
 .ring-track {
   fill: none;
@@ -155,7 +163,7 @@
 }
 .ring-core {
   position: absolute;
-  inset: 10px;
+  inset: 9px;
   border-radius: 50%;
   background: var(--surface);
   box-shadow: var(--shadow);

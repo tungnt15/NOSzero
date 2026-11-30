@@ -37,7 +37,7 @@ interface CardProps {
 
 export function Card({ icon, tone, title, children, tags, pill, ring }: CardProps) {
   return (
-    <article className="card">
+    <article className={'card' + (ring ? ' has-ring' : '')}>
       <div className="card-main">
         <h3 className={`card-title tone-${tone}`}>
           <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden>
