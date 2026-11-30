@@ -1,9 +1,9 @@
 .hero {
   position: relative;
   overflow: hidden;
-  margin: 0 calc(-1 * max(20px, env(safe-area-inset-left)));
-  margin-top: calc(-1 * max(16px, env(safe-area-inset-top)));
-  padding: max(16px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
+  margin: 0 calc(-1 * max(20px, var(--sal)));
+  margin-top: calc(-1 * max(16px, var(--sat)));
+  padding: max(16px, var(--sat)) max(20px, var(--sar)) 0 max(20px, var(--sal));
   background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 55%, var(--bg) 100%);
   display: flex;
   flex-direction: column;

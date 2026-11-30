@@ -27,6 +27,11 @@
   --night-line: #262d42;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Safe areas: Dynamic Island / notch, home indicator, landscape sides */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
   --font: 'Lexend', 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color-scheme: light;
 }
@@ -131,8 +136,8 @@ textarea {
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  padding: max(16px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom))
-    max(20px, env(safe-area-inset-left));
+  padding: max(16px, var(--sat)) max(20px, var(--sar)) max(20px, var(--sab))
+    max(20px, var(--sal));
 }
 .eyebrow {
   font-size: 12px;
@@ -239,11 +244,11 @@ textarea {
   bottom: 0;
   max-width: 480px;
   margin: 0 auto;
-  max-height: 88vh;
+  max-height: calc(100dvh - var(--sat) - 24px);
   overflow-y: auto;
   background: var(--surface);
   border-radius: 32px 32px 0 0;
-  padding: 12px max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  padding: 12px max(24px, var(--sar)) max(24px, var(--sab)) max(24px, var(--sal));
   z-index: 41;
   animation: rise 0.35s var(--ease);
 }

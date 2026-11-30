@@ -6,7 +6,7 @@
   color: var(--night-ink);
   display: flex;
   flex-direction: column;
-  padding: max(12px, env(safe-area-inset-top)) 0 max(16px, env(safe-area-inset-bottom));
+  padding: max(12px, var(--sat)) var(--sar) max(16px, var(--sab)) var(--sal);
   animation: sosIn 0.45s var(--ease);
 }
 @keyframes sosIn {
@@ -451,4 +451,80 @@
 }
 .sos-timer {
   font-weight: 200;
+}
+
+/* Done screen: scroll instead of running into the home indicator */
+.sos-done {
+  overflow-y: auto;
+  padding-bottom: 8px;
+}
+
+/* Landscape / short screens (phone on its side): compact SOS layout */
+@media (max-height: 520px) {
+  .sos-timer {
+    font-size: 30px;
+  }
+  .sos-head {
+    min-height: 40px;
+  }
+  .sos-tabs {
+    padding-top: 8px;
+  }
+  .sos-dots {
+    padding: 4px 0;
+  }
+  .breath {
+    flex-direction: row;
+    gap: clamp(24px, 6vw, 64px);
+  }
+  .breath-label {
+    min-height: 0;
+    margin: 0;
+    min-width: 170px;
+  }
+  .breath-label span {
+    font-size: 28px;
+  }
+  .breath-stage {
+    width: min(46dvh, 220px);
+  }
+  .breath-hint {
+    display: none;
+  }
+  .zippo-stage {
+    width: min(100%, calc((100dvh - 190px) * 1.02));
+  }
+  .zippo-hint {
+    margin-top: 6px;
+  }
+  .reality-card {
+    min-height: 0;
+    max-height: calc(100dvh - 210px);
+    overflow-y: auto;
+  }
+  .reality-card p {
+    font-size: 19px;
+    margin-top: 12px;
+  }
+  .sos-check {
+    width: 56px;
+    height: 56px;
+  }
+  .sos-done h2 {
+    font-size: 24px;
+    margin: 12px 0 4px;
+  }
+  .sos-done p {
+    margin-bottom: 14px;
+  }
+  .sos-sources {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 560px;
+  }
+  .sos-sources button {
+    height: 48px;
+  }
+  .sos-skip {
+    margin-top: 6px;
+  }
 }
